@@ -1,0 +1,102 @@
+name: Five Pillars R1.0 Candidate Browser QA
+on:
+  push:
+    branches: [r1-0-pilot-candidate]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install test driver
+        run: python -m pip install playwright
+      - name: Test six rooms in Chrome
+        shell: bash
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/fp-http.log 2>&1 &
+          python - <<'PY'
+          import shutil, time, json
+          from playwright.sync_api import sync_playwright
+          time.sleep(1)
+          with sync_playwright() as p:
+              chrome=shutil.which('google-chrome') or shutil.which('chromium')
+              assert chrome, 'Chrome not found'
+              b=p.chromium.launch(executable_path=chrome,headless=True,args=['--no-sandbox'])
+              c=b.new_context(viewport={'width':1280,'height':850}, reduced_motion='reduce',accept_downloads=True)
+              page=c.new_page(); errors=[]
+              page.on('pageerror',lambda e: errors.append(str(e)))
+              page.goto('http://127.0.0.1:8765/index.html')
+              assert 'R1.0 CANDIDATE' in page.locator('header').inner_text()
+              def click(id): page.locator('#'+id).click()
+              def fill(id,v): page.locator('#'+id).fill(str(v))
+              def select(id,v): page.locator('#'+id).select_option(label=v)
+              def gate(id): page.locator('[data-reveal="'+id+'"]').click(); assert page.locator('#'+id).is_visible()
+              def slider(id,v): page.locator('#'+id).fill(str(v))
+              def go(i): page.evaluate('(i)=>go(i)',i); assert page.locator('#s'+str(i)).is_visible()
+              click('showMe')
+              fill('first','Two faces'); fill('detail','Black outlines'); gate('vase')
+              fill('mysteryObservation','A looks bigger'); gate('mysteryReveal'); fill('mysteryHypothesis','Distance may differ'); gate('mysteryExperiment')
+              select('bottlePredict','It will appear smaller.'); slider('bottleDistance',200); slider('bottleDistance',50); select('bottleChanged','Its apparent size.'); click('bottleCheck')
+              assert 'Correct' in page.locator('#bottleFeedback').inner_text()
+              print('PASS room 1')
+              go(1); click('visionLight04'); assert page.locator('#overviewPupil05').get_attribute('r')=='48'; click('visionLight04'); assert page.locator('#overviewPupil05').get_attribute('r')=='15'
+              for _ in range(4): click('visionNext04')
+              assert page.locator('#visionCardRetina04').is_visible(); assert page.locator('#visionCardPerceive04').is_visible()
+              click('visionLightMirror05'); assert not page.locator('#visionCardRetina04').is_visible(); click('visionLightMirror05')
+              slider('lightSlider',0); slider('lightSlider',100); assert page.locator('#pupilShape').get_attribute('r')=='10'
+              fill('pupilObserve','It changes'); fill('pupilQuestion06','Why?'); click('pupilCheck'); assert 'iris' in page.locator('#pupilFeedback').inner_text()
+              slider('focusPower',35); click('recordFocus'); select('focusObject','Close up'); slider('focusPower',75); click('recordFocus'); fill('focusObserve','More power'); fill('focusQuestion06','Why?'); click('focusCheck'); assert 'cornea' in page.locator('#focusFeedback').inner_text()
+              for _ in range(4): click('signalNext')
+              fill('signalObserve','Dots'); fill('signalQuestion06','What are the dots?'); click('signalCheck06'); assert 'Neural signals' in page.locator('#signalFeedback06').inner_text()
+              click('chooseVirtual10'); fill('virtualHeightRead10',20); fill('virtualDistanceRead10',50); fill('virtualAppearance10','Larger'); click('virtualRecord10')
+              slider('virtualDistance10',150); fill('virtualHeightRead10',20); fill('virtualDistanceRead10',150); fill('virtualAppearance10','Smaller'); click('virtualRecord10'); fill('virtualWonder10','Why?'); click('virtualCompare10'); assert '100 cm' in page.locator('#virtualResult10').inner_text()
+              click('choosePhysical10'); fill('h1',20); fill('h2',20); fill('d1',40); fill('d2',100); fill('a1','Large'); fill('a2','Small'); go(4); assert 'Physical' in page.locator('#realData').inner_text(); assert '100' in page.locator('#realDataTable10').inner_text()
+              go(1); click('chooseVirtual10'); assert '150' in page.locator('#virtualTable10').inner_text()
+              print('PASS room 2, both pathways and preservation')
+              go(2); click('seePattern10'); assert page.locator('#patternArea10').is_visible(); click('skipPattern10'); assert page.locator('#patternAlt10').is_visible(); fill('readingObservation10','Still rings'); gate('readingMystery10'); fill('readingQuestion10','Why does it seem to move?'); gate('readingFile10')
+              click('readWords10Card'); assert 'Information' in page.locator('#readWords10Card').inner_text(); click('readWords10Next'); click('longRead'); assert page.locator('#readingLong').is_visible(); click('shortRead')
+              for i,v in enumerate([0,1,1,1,1]): page.locator('input[name=q'+str(i)+'][value="'+str(v)+'"]').check()
+              click('gradeQuiz'); assert '5 / 5 correct' in page.locator('#quizResult').inner_text()
+              print('PASS room 3')
+              go(3); fill('observe','Chair on floor'); fill('question','How did it fall?'); gate('inspect10')
+              page.locator('[data-zoom10=chair]').click(); assert 'scale(2)' in page.locator('#scenePhoto10').get_attribute('style')
+              fill('inspectNote10','Chair legs'); fill('infer','Possible accident'); fill('verify','Ask witnesses'); gate('classify10')
+              for i,v in enumerate(['Observation','Inference','Observation','Inference','Observation','Inference']): select('obsClass10'+str(i),v)
+              click('obsCheck10'); assert '6 / 6' in page.locator('#obsResult10').inner_text(); gate('witness')
+              fill('witnessAReport10','Heard noise'); fill('witnessAQuestion10','When?'); gate('witnessB10')
+              fill('witnessBReport10','Someone left'); fill('witnessBQuestion10','When?'); fill('witnessConclusion','Neither saw it'); gate('evidenceBoard10')
+              for i,v in enumerate(['Supported','Supported','Not established','Supported','Not established','Not established']): select('evClass10'+str(i),v)
+              click('evCheck10'); assert '6 / 6' in page.locator('#evResult10').inner_text(); gate('caseDecision10')
+              select('caseChoice10','There is not enough evidence to determine what happened.'); fill('caseDefense10','Neither saw the chair fall'); click('caseCheck10'); assert 'limits' in page.locator('#caseResult10').inner_text()
+              print('PASS room 4')
+              go(4); assert 'Virtual' in page.locator('#realData').inner_text(); assert '150' in page.locator('#realDataTable10').inner_text()
+              slider('posA',30); slider('posB',90); assert not page.locator('#mathMeasure10').is_visible()
+              fill('mathEstimate10',60); fill('mathQuestion10','Why subtract?'); click('mathReveal10'); assert '60 cm' in page.locator('#difference').inner_text()
+              fill('realDiff',100); fill('realHeightDiff10',0); fill('mathExplain','Distance changed, height stayed'); click('dataCompare10'); assert 'calculations match' in page.locator('#dataResult10').inner_text()
+              for i,v in enumerate([30,60,30,60,0]): fill('m'+str(i),v)
+              click('gradeMath'); assert '5 / 5 correct' in page.locator('#mathResult').inner_text()
+              print('PASS room 5')
+              go(5); click('openChat10'); fill('defend','I want evidence')
+              for v,word in [('Accept the claim','supporter'),('Share the claim','reputation'),('Reject the claim','unsupported'),('Seek evidence','source')]:
+                  page.locator('input[name=decision][value="'+v+'"]').check(); click('decisionCheck'); assert word in page.locator('#decisionFeedback').inner_text()
+              fill('reflection','Look for evidence'); fill('impact','Someone may be blamed'); click('finish')
+              assert 'ready' in page.locator('#finishStatus').inner_text().lower()
+              assert 'Awaiting teacher' in page.locator('#capability').inner_text()
+              click('teacher'); page.locator('#r0').select_option('3'); page.locator('#r3').select_option('3'); page.locator('#distinction').check(); click('reviewSave')
+              assert 'teacher verified' in page.locator('#capability').inner_text()
+              page.locator('#teacherDialog [data-close]').click()
+              with page.expect_download() as d: click('exportFinal')
+              data=d.value.path().read_text()
+              assert 'Virtual trial records' in data and 'Why does it seem to move?' in data
+              page.reload(); assert page.locator('#s5').is_visible(); assert 'teacher verified' in page.locator('#capability').inner_text()
+              print('PASS room 6, journal export, reload, teacher rubric')
+              page.set_viewport_size({'width':390,'height':844})
+              for i in range(6):
+                  go(i); assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+3'), 'Horizontal overflow room '+str(i)
+              assert not errors, errors
+              print('PASS narrow screens and no page errors')
+              b.close()
+          PY
