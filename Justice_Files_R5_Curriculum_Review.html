@@ -57,6 +57,14 @@ case 91:return factCards([['3 days','School missed'],['6 hours','Instruction per
 case 105:return factCards([['4 of 20','Group A reports'],['8 of 40','Group B reports']]);
 default:return '';
 }}
+function mathIntro(k){return ({
+26:'In this fictional example, one harmful action makes someone feel unsafe. Compare the two amounts of time.',
+27:'In this fictional example, a parent misses work. Other costs: $150 for medical care and $25 for transport.',
+28:'Find the total cost in the same fictional example.',
+31:'One person shares a screenshot. Each new recipient shares it again. Assume no overlap.',
+91:'Fictional example — not actual losses in Liang’s case. Show your calculations, label your units and write complete answers.',
+105:'Compare the reports in these two groups. Show your work. Divide each count by its group size. You may simplify the fractions. Use a percentage or label your answer.'
+})[k]||''}
 function compactOptionSet(opts){return opts.length>=3&&opts.every(v=>v.length<=35)}
 function optionalChallenge(n,core){const extra=n.qs.map((q,k)=>({q,k})).filter(v=>!core.some(c=>c.q===v.k));if(!extra.length)return '';return '<details class="optional"><summary>Optional challenge ('+extra.length+')</summary><p>Use the notebook heading '+esc(n.title)+'. Label these Extra '+(n.start+extra[0].k)+' and so on.</p>'+extra.map(v=>'<p><strong>Extra '+(n.start+v.k)+'.</strong> '+esc(v.q)+'</p><p class="frame">'+esc(n.frames[v.k])+'</p>').join('')+'</details>'}
 function progressHint(id,message){const el=document.getElementById(id);if(el){el.textContent=message;el.hidden=!message}}
@@ -70,7 +78,7 @@ function renderEarly(){
    if(i===0)return '<div class="record stimulus"><div class="caption">NEWS HEADLINE</div><p>'+esc(s.body.split(':\n').pop())+'</p></div>';
    let records=(s.reveal&&!s.revealOptional?s.reveal:[]).map(v=>({title:v[0],body:'<p>'+esc(v[1])+'</p>'}));
    let text=s.video?'<div class="record stimulus"><div class="caption">REPORT</div><p>'+esc(s.videoTitle)+'</p><a href="'+esc(s.video)+'" target="_blank" rel="noopener noreferrer">Open teacher-approved report</a><p class="reportSafety">Watch only with teacher approval. If the video is blocked or you prefer not to watch, read instead.</p><details><summary>Read instead</summary><p>'+esc(s.reveal[0][1])+'</p></details></div>':'<p class="compact">'+body+'</p>';
-   if(s.img)text+=pic(s.img);if(mathVisual(i))text+=mathVisual(i);
+   if(s.img)text+=pic(s.img);if(mathVisual(i))text='<p class="compact">'+esc(mathIntro(i))+'</p>'+mathVisual(i);
    if(i===4||i===2){let sources=i===2?[screens[1]]:[screens[1],screens[3]];text+='<div class="record stimulus"><div class="caption">REPORT'+(sources.length>1?'S':'')+' YOU REVIEWED</div>'+sources.map(v=>'<p><strong>'+esc(v.videoTitle)+'</strong></p><details><summary>Headline summary</summary><p>'+esc(v.reveal[0][1])+'</p></details>').join('')+'</div>'}
    if(i===16)records=[...screens[14].reveal,...screens[15].reveal].map(v=>({title:v[0],body:'<p>'+esc(v[1])+'</p>'}));
    if(i===36)text+='<div class="record stimulus"><div class="caption">NEW INFORMATION</div><p>'+esc(screens[35].body)+'</p></div>';
@@ -156,7 +164,7 @@ function renderLater(){
  const p=laterStages(k,s,part);r.phase=Math.max(0,Math.min(r.phase,p.length-1));let phase=p[r.phase],last=k===(moduleStarts[m+1]??110)-1;
  let h='<section class="screen uxstage"><small class="status">INVESTIGATION '+(m+1)+' · '+esc(moduleTitles[m])+'</small><div class="stepbar" aria-label="Task '+(r.phase+1)+' of '+p.length+'">'+p.map((x,j)=>'<span class="dot '+(j<=r.phase?'on':'')+'"></span>').join('')+'<span>'+(r.phase+1)+'/'+p.length+'</span></div>';
  function ctx(){return '<details><summary>Review the information</summary>'+part.clean+part.evidence.map(v=>'<div class="record"><h3>'+v.title+'</h3>'+v.body+'</div>').join('')+'</details>'}
- function visibleContext(){return '<div class="stimulusBlock">'+part.clean+mathVisual(k)+referenceCards(part.evidence,r)+'</div>'}
+ function visibleContext(){let visual=mathVisual(k);return '<div class="stimulusBlock">'+(visual?'<p>'+esc(mathIntro(k))+'</p>'+visual:part.clean)+referenceCards(part.evidence,r)+'</div>'}
  if(phase==='intro'){h+='<div class="task">👁 LOOK &amp; THINK</div><h1>'+esc(s.title)+'</h1>'+makeVisual(k,part)+(part.clean.match(/<img[^>]*>/)?.[0]||'')+'<p class="lead">'+esc(laterHooks[m-1])+'</p><p class="caption">We discuss a real loss of life without graphic material. Ask your teacher for another activity if needed.</p>'}
  if(phase==='setup'){h+='<div class="task">📓 GET READY</div><h1>Prepare your notebook.</h1><p>Turn to a clean page. Write your name and date. Copy and underline:</p><div class="example"><strong>'+esc(laterFirstTitles[m-1])+'</strong></div><p>Number your answers. Write complete sentences.</p><details><summary>Need help or more directions?</summary>'+part.clean.replace(/<img[^>]*>/g,'')+'</details>'}
  if(phase==='read'){h+='<div class="task">👁 LOOK &amp; THINK</div><h1>'+esc(s.title)+'</h1><p class="lead">'+esc(s.lead)+'</p>'+makeVisual(k,part)+part.clean}
