@@ -1,0 +1,12 @@
+{
+  "standard": "FP-STD-001",
+  "checkpoint": "FP-JF-UX-004A",
+  "locked_version": "R5.2",
+  "status": "user-approved design baseline; not student release",
+  "source_path": "Justice_Files_R5_Curriculum_Review.html",
+  "commit": "104ae11078e80468899bdc6906bd1327d54668a1",
+  "blob": "af23db07045d5b6fa30b3d55a8f6b978a30f293d",
+  "approved_rule": "Keep stimulus and associated question together. Retain sequential discovery without making students rely on memory of previous screens.",
+  "scope": "First headline and question combined, seven selections, notebook transition; all original instructional records preserved.",
+  "production": "Justice_Files_Notebook_R4.html and jf/index.html remain unchanged."
+}
