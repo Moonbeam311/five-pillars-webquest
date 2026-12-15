@@ -3,10 +3,10 @@
   "date": "2026-12-15",
   "status": "HOLD_PENDING_TEACHER_ACCEPTANCE",
   "candidate": {
-    "version": "R5.9.6",
+    "version": "R5.9.7",
     "path": "Justice_Files_R5_Curriculum_Review.html",
-    "blob": "2c479fca037a1a64fc1ece8388ef9a499a229d80",
-    "commit": "d06b173073b9fa93e3ac67336ca08a0d62451ede"
+    "blob": "b11900c534ad30501f26de0bfbb397cc5206d5fb",
+    "commit": "2a5b7c056247fbb0f603ad49bcd272103fd432b2"
   },
   "studentEntrance": {
     "shortUrl": "https://tinyurl.com/jfiles26",
@@ -81,10 +81,10 @@
     "evidence": "User screenshots showed source register, release checklist and R5.9 opening page. R5.9.1 live publication not yet verified."
   },
   "previousCandidate": {
-    "version": "R5.9.5",
+    "version": "R5.9.6",
     "path": "Justice_Files_R5_Curriculum_Review.html",
-    "blob": "84a057fd37ea46a7ec135e5c3e446905dc91ad34",
-    "commit": "09f69a04b5069712f18b631fde3b7e1cf862bf48"
+    "blob": "2c479fca037a1a64fc1ece8388ef9a499a229d80",
+    "commit": "d06b173073b9fa93e3ac67336ca08a0d62451ede"
   },
   "audioAcceptance": {
     "reported": "User confirmed R5.9 read-aloud works on current browser; requested tempo adjustment.",
@@ -113,7 +113,12 @@
     "reportOneWriting": "Reading choice retained; one required writing prompt, checkbox, help and two optional challenges visible.",
     "firstReflection": "R5.9.1 screenshots show continuous numbering 2 and 3 and selected opinion retained; advanced to Report 2.",
     "secondReport": "R5.9.1 screenshots confirm reading-route selection, notebook question and enabled notebook gate; full media screening remains pending",
-    "secondReflection": "R5.9.1 screenshots confirm both reports available, selected opinion retained, three required notebook prompts and optional challenge; user approved strengthened question 2"
+    "secondReflection": "R5.9.1 screenshots confirm both reports available, selected opinion retained, three required notebook prompts and optional challenge; user approved strengthened question 2",
+    "screen9": "User screenshots show personalized sports scholarship, evidence review and correct-answer feedback.",
+    "screen10": "User screenshots show arrest question and correct-answer feedback.",
+    "screen11": "Advanced past screen, not visually inspected.",
+    "screen12": "Question presentation observed; user approved context reveal.",
+    "screen13": "R5.9.1 screenshot shows optional writing and Continue; next test optional challenge and transition."
   },
   "visualDefect": {
     "id": "FP-JF-UX-006A-VIS-001",
@@ -152,6 +157,19 @@
     "prompt": "Did your opinion change or stay the same? What information influenced your thinking?",
     "frame": "My opinion changed/stayed the same because ___.",
     "guideStatus": "Prompt synchronized and verified",
+    "renderedRetest": "Pending"
+  },
+  "contextDiscovery": {
+    "status": "USER_LOCKED_DESIGN_IMPLEMENTED",
+    "date": "2026-12-15",
+    "screen": 12,
+    "title": "True Information. Incomplete Story.",
+    "initial": "A student arrived late to school five times this month.",
+    "reveal": "The student’s school bus arrived late on all five days.",
+    "sequence": "After committing to original answer; optional reveal/reset; continue",
+    "extraMandatoryNavigation": 1,
+    "extraRequiredNotebookPrompts": 0,
+    "simulatedChecks": 8,
     "renderedRetest": "Pending"
   }
 }
