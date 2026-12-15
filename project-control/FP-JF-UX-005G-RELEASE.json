@@ -3,10 +3,10 @@
   "date": "2026-12-15",
   "status": "HOLD_PENDING_TEACHER_ACCEPTANCE",
   "candidate": {
-    "version": "R5.9.2",
+    "version": "R5.9.3",
     "path": "Justice_Files_R5_Curriculum_Review.html",
-    "blob": "a2800270bf949a83333b1349e6946dfc10046650",
-    "commit": "3d552a3bb8be969c351bd57e51abbbd7e1dd4a5c"
+    "blob": "43deffafd42ed000c754928dc0e8c6e5d1c4e926",
+    "commit": "4a8a3d0a2ae726513e023cad2c75f4619545eedf"
   },
   "studentEntrance": {
     "shortUrl": "https://tinyurl.com/jfiles26",
@@ -81,10 +81,10 @@
     "evidence": "User screenshots showed source register, release checklist and R5.9 opening page. R5.9.1 live publication not yet verified."
   },
   "previousCandidate": {
-    "version": "R5.9.1",
+    "version": "R5.9.2",
     "path": "Justice_Files_R5_Curriculum_Review.html",
-    "blob": "9bfcb6a11d313b53affb8797048ef9c4fb23afbe",
-    "commit": "52bc09e595defb5d9f4f3f9f752e119812986a84"
+    "blob": "a2800270bf949a83333b1349e6946dfc10046650",
+    "commit": "3d552a3bb8be969c351bd57e51abbbd7e1dd4a5c"
   },
   "audioAcceptance": {
     "reported": "User confirmed R5.9 read-aloud works on current browser; requested tempo adjustment.",
@@ -105,6 +105,15 @@
     "opening": "R5.9 user screenshot verified",
     "notebookSetup": "R5.9.1 user screenshot verified",
     "writingSetup": "R5.9.1 user screenshot verified; Begin investigation visible",
-    "next": "First headline and question alignment and answer selection"
+    "next": "Scroll current page, inspect remaining prompts and confirm notebook gate",
+    "headline": "R5.9.1 screenshot confirmed headline and question together",
+    "multipleSelections": "R5.9.1 screenshot confirmed Accused and Brutally selected and active confirmation",
+    "firstNotebookTransition": "R5.9.1 screenshot confirms DN-01 heading, headline, retained choices and required writing gate"
+  },
+  "visualDefect": {
+    "id": "FP-JF-UX-006A-VIS-001",
+    "observed": "Sticky navigation obscures Help panel and second required notebook question in user screenshots",
+    "correction": "R5.9.3 normal-flow navigation; no overlay",
+    "status": "Repository verified; rendered retest pending"
   }
 }
