@@ -3,10 +3,10 @@
   "date": "2026-12-15",
   "status": "HOLD_PENDING_TEACHER_ACCEPTANCE",
   "candidate": {
-    "version": "R5.9.4",
+    "version": "R5.9.5",
     "path": "Justice_Files_R5_Curriculum_Review.html",
-    "blob": "9eaced936024a055a16bdfcfba96364853b165f7",
-    "commit": "e78ed47b923142e60731689a060adfd36e0aa4ae"
+    "blob": "84a057fd37ea46a7ec135e5c3e446905dc91ad34",
+    "commit": "09f69a04b5069712f18b631fde3b7e1cf862bf48"
   },
   "studentEntrance": {
     "shortUrl": "https://tinyurl.com/jfiles26",
@@ -81,10 +81,10 @@
     "evidence": "User screenshots showed source register, release checklist and R5.9 opening page. R5.9.1 live publication not yet verified."
   },
   "previousCandidate": {
-    "version": "R5.9.3",
+    "version": "R5.9.4",
     "path": "Justice_Files_R5_Curriculum_Review.html",
-    "blob": "43deffafd42ed000c754928dc0e8c6e5d1c4e926",
-    "commit": "4a8a3d0a2ae726513e023cad2c75f4619545eedf"
+    "blob": "9eaced936024a055a16bdfcfba96364853b165f7",
+    "commit": "e78ed47b923142e60731689a060adfd36e0aa4ae"
   },
   "audioAcceptance": {
     "reported": "User confirmed R5.9 read-aloud works on current browser; requested tempo adjustment.",
@@ -105,12 +105,13 @@
     "opening": "R5.9 user screenshot verified",
     "notebookSetup": "R5.9.1 user screenshot verified",
     "writingSetup": "R5.9.1 user screenshot verified; Begin investigation visible",
-    "next": "Confirm notebook and inspect first-report opinion and confidence task",
+    "next": "Report 2 video access, reading route and notebook response",
     "headline": "R5.9.1 screenshot confirmed headline and question together",
     "multipleSelections": "R5.9.1 screenshot confirmed Accused and Brutally selected and active confirmation",
     "firstNotebookTransition": "R5.9.1 screenshot confirms DN-01 heading, headline, retained choices and required writing gate",
     "reportOneAccess": "Teacher reports video opened; separate tab and expanded reading alternative shown in screenshots. Full media suitability screening not confirmed.",
-    "reportOneWriting": "Reading choice retained; one required writing prompt, checkbox, help and two optional challenges visible."
+    "reportOneWriting": "Reading choice retained; one required writing prompt, checkbox, help and two optional challenges visible.",
+    "firstReflection": "R5.9.1 screenshots show continuous numbering 2 and 3 and selected opinion retained; advanced to Report 2."
   },
   "visualDefect": {
     "id": "FP-JF-UX-006A-VIS-001",
@@ -124,5 +125,20 @@
     "simulatedChecks": 10,
     "status": "Repository verified; actual browser retest pending",
     "limitation": "Headline-based alternative is not a transcript or full report."
+  },
+  "confidenceMeter": {
+    "standard": "FP-STD-001",
+    "status": "USER_LOCKED_DESIGN",
+    "date": "2026-12-15",
+    "labels": [
+      "Not sure at all",
+      "A little sure",
+      "Somewhat sure",
+      "Mostly sure",
+      "Very sure"
+    ],
+    "implementation": "Screens 3 and 5; optional on-screen aid, required notebook number and explanation unchanged. No preselection, no correct confidence level, no persistent storage. Compare earlier rating or refer to notebook.",
+    "checks": 10,
+    "renderedRetest": "Pending"
   }
 }
