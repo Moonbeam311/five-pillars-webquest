@@ -1,0 +1,47 @@
+{
+  "checkpoint": "FP-JF-UX-005G",
+  "date": "2026-12-15",
+  "status": "HOLD_PENDING_TEACHER_ACCEPTANCE",
+  "candidate": {
+    "version": "R5.9",
+    "path": "Justice_Files_R5_Curriculum_Review.html",
+    "blob": "66c06e13eadd775be1e61c33c266f30f5eb821c2"
+  },
+  "studentEntrance": {
+    "shortUrl": "https://tinyurl.com/jfiles26",
+    "creationEvidence": "User supplied TinyURL screenshot showing alias and intended target. Redirect operation on school network not independently verified.",
+    "target": "https://moonbeam311.github.io/five-pillars-webquest/jf/",
+    "redirectBlob": "54a7a4581c6d361c0658089db4d4487d5150f342",
+    "currentEdition": "Justice_Files_Notebook_R4.html",
+    "currentBlob": "2f4d499fcd8b48550858a392ada9b9c4b044f54b"
+  },
+  "teacherPreview": "?review=teacher",
+  "teacherPreviewSecurity": "Public review mode, not authenticated.",
+  "acceptanceGuide": "Justice_Files_Release_Acceptance_R59.html",
+  "guideBlob": "e35d116cfc873944e150ae1b64c9341bfa92f9a1",
+  "verifiedSimulation": {
+    "student": {
+      "screens": 110,
+      "stops": 7,
+      "actions": 363,
+      "nav": 245,
+      "requiredNotes": 61,
+      "labs": 9,
+      "opening": true,
+      "focusTests": 57,
+      "audioFallback": true,
+      "reviewVisible": false
+    },
+    "teacher": {
+      "reviewVisible": true,
+      "guide": true
+    }
+  },
+  "outstanding": [
+    "Live Pages and TinyURL on school network",
+    "Rendered accessibility, keyboard, zoom and audio on actual school device",
+    "Screen all media and independently verify inherited case claims",
+    "Teacher/school acceptance and approval before promotion"
+  ],
+  "releaseRule": "Do not change jf/index.html until explicit release authorization and remaining acceptance gates are resolved. Record rollback target. No persistent student recording."
+}
