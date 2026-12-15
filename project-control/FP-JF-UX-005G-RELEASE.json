@@ -3,10 +3,10 @@
   "date": "2026-12-15",
   "status": "HOLD_PENDING_TEACHER_ACCEPTANCE",
   "candidate": {
-    "version": "R5.9.7",
+    "version": "R5.9.8",
     "path": "Justice_Files_R5_Curriculum_Review.html",
-    "blob": "b11900c534ad30501f26de0bfbb397cc5206d5fb",
-    "commit": "2a5b7c056247fbb0f603ad49bcd272103fd432b2"
+    "blob": "1860741038163db5061b2ac515fe379ab418dfc0",
+    "commit": "b0476071810b7567fa8b51f3a86d6d8b9e2814a4"
   },
   "studentEntrance": {
     "shortUrl": "https://tinyurl.com/jfiles26",
@@ -81,10 +81,10 @@
     "evidence": "User screenshots showed source register, release checklist and R5.9 opening page. R5.9.1 live publication not yet verified."
   },
   "previousCandidate": {
-    "version": "R5.9.6",
+    "version": "R5.9.7",
     "path": "Justice_Files_R5_Curriculum_Review.html",
-    "blob": "2c479fca037a1a64fc1ece8388ef9a499a229d80",
-    "commit": "d06b173073b9fa93e3ac67336ca08a0d62451ede"
+    "blob": "b11900c534ad30501f26de0bfbb397cc5206d5fb",
+    "commit": "2a5b7c056247fbb0f603ad49bcd272103fd432b2"
   },
   "audioAcceptance": {
     "reported": "User confirmed R5.9 read-aloud works on current browser; requested tempo adjustment.",
@@ -105,7 +105,7 @@
     "opening": "R5.9 user screenshot verified",
     "notebookSetup": "R5.9.1 user screenshot verified",
     "writingSetup": "R5.9.1 user screenshot verified; Begin investigation visible",
-    "next": "Screen 6 fictional transition, select answer and confirm",
+    "next": "Screen 14 Decision Room",
     "headline": "R5.9.1 screenshot confirmed headline and question together",
     "multipleSelections": "R5.9.1 screenshot confirmed Accused and Brutally selected and active confirmation",
     "firstNotebookTransition": "R5.9.1 screenshot confirms DN-01 heading, headline, retained choices and required writing gate",
@@ -118,7 +118,7 @@
     "screen10": "User screenshots show arrest question and correct-answer feedback.",
     "screen11": "Advanced past screen, not visually inspected.",
     "screen12": "Question presentation observed; user approved context reveal.",
-    "screen13": "R5.9.1 screenshot shows optional writing and Continue; next test optional challenge and transition."
+    "screen13": "User screenshot confirms optional challenge opens; requested example. Revised prompt visible and example added in candidate."
   },
   "visualDefect": {
     "id": "FP-JF-UX-006A-VIS-001",
@@ -170,6 +170,17 @@
     "extraMandatoryNavigation": 1,
     "extraRequiredNotebookPrompts": 0,
     "simulatedChecks": 8,
+    "renderedRetest": "Pending"
+  },
+  "optionalReflectionExample": {
+    "screen": 13,
+    "status": "USER_REQUESTED_IMPLEMENTED",
+    "example": "A fictional student wants to join a school club next year. During a group project, a teammate makes a mistake.",
+    "model": "The student could help the teammate fix the mistake instead of making fun of them. This shows respect and helps others see the student as dependable.",
+    "visibleQuestion": true,
+    "requiredWriting": false,
+    "additionalMandatoryNavigation": 0,
+    "checks": 6,
     "renderedRetest": "Pending"
   }
 }
