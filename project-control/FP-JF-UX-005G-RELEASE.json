@@ -1,11 +1,12 @@
 {
   "checkpoint": "FP-JF-UX-005G",
   "date": "2026-12-15",
-  "status": "HOLD_PENDING_PUBLICATION_AND_TEACHER_ACCEPTANCE",
+  "status": "HOLD_PENDING_TEACHER_ACCEPTANCE",
   "candidate": {
-    "version": "R5.9",
+    "version": "R5.9.1",
     "path": "Justice_Files_R5_Curriculum_Review.html",
-    "blob": "66c06e13eadd775be1e61c33c266f30f5eb821c2"
+    "blob": "9bfcb6a11d313b53affb8797048ef9c4fb23afbe",
+    "commit": "52bc09e595defb5d9f4f3f9f752e119812986a84"
   },
   "studentEntrance": {
     "shortUrl": "https://tinyurl.com/jfiles26",
@@ -66,7 +67,7 @@
   "publicationIncident": {
     "id": "FP-JF-UX-006-A",
     "date": "2026-12-15",
-    "status": "BLOCKED_PUBLICATION_VERIFICATION",
+    "status": "R59_PUBLICATION_CONFIRMED_BY_USER",
     "reported": "User screenshot displays GitHub Pages 404; exact requested filename truncated.",
     "repositoryVerified": [
       "Justice_Files_R5_Curriculum_Review.html",
@@ -76,6 +77,26 @@
     ],
     "recentPushWorkflowRunsReturned": 0,
     "webAccess": "Tool could not retrieve public review, source register, /jf/, or TinyURL. This does not prove every URL is down.",
-    "next": "Verify Settings > Pages publishing source and recent deployment status; retry exact candidate URL on school device. Do not change production redirect."
+    "next": "Verify Settings > Pages publishing source and recent deployment status; retry exact candidate URL on school device. Do not change production redirect.",
+    "evidence": "User screenshots showed source register, release checklist and R5.9 opening page. R5.9.1 live publication not yet verified."
+  },
+  "previousCandidate": {
+    "version": "R5.9",
+    "path": "Justice_Files_R5_Curriculum_Review.html",
+    "blob": "66c06e13eadd775be1e61c33c266f30f5eb821c2"
+  },
+  "audioAcceptance": {
+    "reported": "User confirmed R5.9 read-aloud works on current browser; requested tempo adjustment.",
+    "revision": "R5.9.1",
+    "rates": [
+      0.65,
+      0.75,
+      0.85,
+      1
+    ],
+    "default": 0.75,
+    "mockChecksPassed": 10,
+    "actualRevisedTempo": "Pending teacher verification",
+    "scope": "Session-only setting; applies to screen and task help"
   }
 }
