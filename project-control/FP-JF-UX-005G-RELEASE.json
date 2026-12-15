@@ -1,7 +1,7 @@
 {
   "checkpoint": "FP-JF-UX-005G",
   "date": "2026-12-15",
-  "status": "HOLD_PENDING_TEACHER_ACCEPTANCE",
+  "status": "HOLD_PENDING_PUBLICATION_AND_TEACHER_ACCEPTANCE",
   "candidate": {
     "version": "R5.9",
     "path": "Justice_Files_R5_Curriculum_Review.html",
@@ -62,5 +62,20 @@
     "videosScreened": 0,
     "status": "HOLD",
     "note": "Access and selected principal claims reviewed, not complete claim or age-appropriateness authentication."
+  },
+  "publicationIncident": {
+    "id": "FP-JF-UX-006-A",
+    "date": "2026-12-15",
+    "status": "BLOCKED_PUBLICATION_VERIFICATION",
+    "reported": "User screenshot displays GitHub Pages 404; exact requested filename truncated.",
+    "repositoryVerified": [
+      "Justice_Files_R5_Curriculum_Review.html",
+      "Justice_Files_Source_Screening_R59.html",
+      "Justice_Files_Release_Acceptance_R59.html",
+      "jf/index.html"
+    ],
+    "recentPushWorkflowRunsReturned": 0,
+    "webAccess": "Tool could not retrieve public review, source register, /jf/, or TinyURL. This does not prove every URL is down.",
+    "next": "Verify Settings > Pages publishing source and recent deployment status; retry exact candidate URL on school device. Do not change production redirect."
   }
 }
