@@ -43,5 +43,24 @@
     "Screen all media and independently verify inherited case claims",
     "Teacher/school acceptance and approval before promotion"
   ],
-  "releaseRule": "Do not change jf/index.html until explicit release authorization and remaining acceptance gates are resolved. Record rollback target. No persistent student recording."
+  "releaseRule": "Do not change jf/index.html until explicit release authorization and remaining acceptance gates are resolved. Record rollback target. No persistent student recording.",
+  "subphases": {
+    "005G-A": "simulated software checks passed",
+    "005G-B": "source-level accessibility changes implemented; physical testing pending",
+    "005G-C": "all inherited links attempted; claim and media screening incomplete",
+    "005G-D": "teacher operational acceptance pending",
+    "005G-E": "school-device and network test pending",
+    "005G-F": "release hold"
+  },
+  "sourceScreening": {
+    "date": "2026-12-15",
+    "register": "Justice_Files_Source_Screening_R59.html",
+    "inherited": 25,
+    "retrieved": 16,
+    "notRetrievable": 9,
+    "supplementaryOfficialSources": 1,
+    "videosScreened": 0,
+    "status": "HOLD",
+    "note": "Access and selected principal claims reviewed, not complete claim or age-appropriateness authentication."
+  }
 }
