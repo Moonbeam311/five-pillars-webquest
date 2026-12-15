@@ -3,10 +3,10 @@
   "date": "2026-12-15",
   "status": "HOLD_PENDING_TEACHER_ACCEPTANCE",
   "candidate": {
-    "version": "R5.9.5",
+    "version": "R5.9.6",
     "path": "Justice_Files_R5_Curriculum_Review.html",
-    "blob": "84a057fd37ea46a7ec135e5c3e446905dc91ad34",
-    "commit": "09f69a04b5069712f18b631fde3b7e1cf862bf48"
+    "blob": "2c479fca037a1a64fc1ece8388ef9a499a229d80",
+    "commit": "d06b173073b9fa93e3ac67336ca08a0d62451ede"
   },
   "studentEntrance": {
     "shortUrl": "https://tinyurl.com/jfiles26",
@@ -81,10 +81,10 @@
     "evidence": "User screenshots showed source register, release checklist and R5.9 opening page. R5.9.1 live publication not yet verified."
   },
   "previousCandidate": {
-    "version": "R5.9.4",
+    "version": "R5.9.5",
     "path": "Justice_Files_R5_Curriculum_Review.html",
-    "blob": "9eaced936024a055a16bdfcfba96364853b165f7",
-    "commit": "e78ed47b923142e60731689a060adfd36e0aa4ae"
+    "blob": "84a057fd37ea46a7ec135e5c3e446905dc91ad34",
+    "commit": "09f69a04b5069712f18b631fde3b7e1cf862bf48"
   },
   "audioAcceptance": {
     "reported": "User confirmed R5.9 read-aloud works on current browser; requested tempo adjustment.",
@@ -105,13 +105,15 @@
     "opening": "R5.9 user screenshot verified",
     "notebookSetup": "R5.9.1 user screenshot verified",
     "writingSetup": "R5.9.1 user screenshot verified; Begin investigation visible",
-    "next": "Report 2 video access, reading route and notebook response",
+    "next": "Screen 6 fictional transition, select answer and confirm",
     "headline": "R5.9.1 screenshot confirmed headline and question together",
     "multipleSelections": "R5.9.1 screenshot confirmed Accused and Brutally selected and active confirmation",
     "firstNotebookTransition": "R5.9.1 screenshot confirms DN-01 heading, headline, retained choices and required writing gate",
     "reportOneAccess": "Teacher reports video opened; separate tab and expanded reading alternative shown in screenshots. Full media suitability screening not confirmed.",
     "reportOneWriting": "Reading choice retained; one required writing prompt, checkbox, help and two optional challenges visible.",
-    "firstReflection": "R5.9.1 screenshots show continuous numbering 2 and 3 and selected opinion retained; advanced to Report 2."
+    "firstReflection": "R5.9.1 screenshots show continuous numbering 2 and 3 and selected opinion retained; advanced to Report 2.",
+    "secondReport": "R5.9.1 screenshots confirm reading-route selection, notebook question and enabled notebook gate; full media screening remains pending",
+    "secondReflection": "R5.9.1 screenshots confirm both reports available, selected opinion retained, three required notebook prompts and optional challenge; user approved strengthened question 2"
   },
   "visualDefect": {
     "id": "FP-JF-UX-006A-VIS-001",
@@ -139,6 +141,17 @@
     ],
     "implementation": "Screens 3 and 5; optional on-screen aid, required notebook number and explanation unchanged. No preselection, no correct confidence level, no persistent storage. Compare earlier rating or refer to notebook.",
     "checks": 10,
+    "renderedRetest": "Pending"
+  },
+  "questionTwoRevision": {
+    "date": "2026-12-15",
+    "status": "USER_APPROVED_IMPLEMENTED",
+    "screen": 5,
+    "heading": "V2-01 — The Second Report (continued)",
+    "questionNumber": 2,
+    "prompt": "Did your opinion change or stay the same? What information influenced your thinking?",
+    "frame": "My opinion changed/stayed the same because ___.",
+    "guideStatus": "Prompt synchronized and verified",
     "renderedRetest": "Pending"
   }
 }
